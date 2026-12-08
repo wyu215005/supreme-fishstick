@@ -16,7 +16,8 @@ const SITE_CONFIG = {
     { name: '文章', href: 'articles.html', emoji: '📚' },
     { name: '关于我', href: 'about.html', emoji: '👤' },
     { name: '扭蛋机', href: 'gachapon.html', emoji: '🎰' },
-    { name: '留言墙', href: 'guestbook.html', emoji: '💬' }
+    { name: '留言墙', href: 'guestbook.html', emoji: '💬' },
+    { name: '鱼饵', href: 'bait.html', emoji: '🎣' }
   ],
 
   // 联系方式

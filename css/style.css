@@ -435,6 +435,7 @@ img {
 .icon-sprout   { --icon-src: url('../images/icons/sprout.svg'); }
 .icon-hanger   { --icon-src: url('../images/icons/hanger.svg'); }
 .icon-globe    { --icon-src: url('../images/icons/globe.svg'); }
+.icon-hook     { --icon-src: url('../images/icons/hook.svg'); }
 
 /* ============================================================
    主题衣橱：导航栏小衣橱与主题选择面板
@@ -3103,4 +3104,194 @@ img {
     .flow-line {
         animation: none !important;
     }
+}
+
+/* ============================================================
+   鱼饵 · 私密日记
+   ============================================================ */
+.diary-container {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+/* --- 锁屏 --- */
+.diary-lock {
+    max-width: 420px;
+    margin: 3rem auto;
+    padding: 2.75rem 2.25rem 2.5rem;
+    text-align: center;
+}
+
+.diary-lock .icon-hook {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+}
+
+.diary-lock-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.diary-lock-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.diary-lock .form-input {
+    text-align: center;
+    letter-spacing: 0.45em;
+    font-family: var(--font-mono);
+}
+
+.diary-lock-error {
+    min-height: 1.2rem;
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    color: #C05B4D;
+}
+
+.diary-lock-error:empty {
+    display: none;
+}
+
+.diary-lock.shake {
+    animation: diaryShake 0.4s ease;
+}
+
+@keyframes diaryShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(3px); }
+}
+
+/* --- 日记面板 --- */
+.diary-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+}
+
+.diary-relock {
+    background: none;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.diary-relock:hover {
+    color: var(--text-color);
+    border-color: var(--mint);
+}
+
+/* 按日期分组 */
+.diary-day {
+    margin-bottom: 2rem;
+}
+
+.diary-day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 2px dashed var(--border-color);
+}
+
+.diary-day-date {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.diary-day-count {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+/* 单条日记 */
+.diary-entry {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 2.6rem 1.1rem 1.25rem;
+    margin-bottom: 0.8rem;
+    box-shadow: var(--shadow-xs);
+    transition: var(--transition-fast);
+}
+
+.diary-entry:hover {
+    border-color: var(--border-strong);
+}
+
+.diary-entry-time {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+}
+
+.diary-entry-content {
+    color: var(--text-secondary);
+    line-height: 1.85;
+    font-size: 0.94rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 删除按钮：悬停浮现，触屏常显 */
+.diary-entry-del {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.diary-entry:hover .diary-entry-del,
+.diary-entry-del:focus-visible {
+    opacity: 1;
+}
+
+.diary-entry-del:hover {
+    background: rgba(192, 91, 77, 0.12);
+    color: #C05B4D;
+}
+
+@media (hover: none) {
+    .diary-entry-del {
+        opacity: 0.55;
+    }
+}
+
+/* 无法解密的记录数提示 */
+.diary-skip {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* 怪趣实验室主题：锁屏卡片与日记条目沿用粗描边语言 */
+[data-theme="play"] .diary-lock,
+[data-theme="play"] .diary-entry {
+    border: 2px solid #2B2B2B;
 }

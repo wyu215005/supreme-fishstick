@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鱼饵 - FishRain</title>
+    <meta name="description" content="FishRain 的私密小池塘 —— 输入密码，潜进来读我的日记。">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://mwfsxxniocpcvsvvwjvz.supabase.co; base-uri 'self'; form-action 'self'">
+    <link rel="icon" type="image/svg+xml" href="images/logo-fish.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ocean.css">
+    <script src="js/theme-init.js"></script>
+    <script src="js/i18n/dict-zh-CN.js"></script>
+    <script src="js/i18n/dict-en.js"></script>
+    <script src="js/i18n/dict-fr.js"></script>
+    <script src="js/i18n/i18n.js"></script>
+</head>
+<body data-i18n-doc="bait">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="images/logo-fish.svg" alt="FishRain Logo" class="logo-fish">
+                    <span>FishRain</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link"><span class="icon icon-fish" aria-hidden="true"></span><span data-i18n="nav.home">首页</span></a></li>
+                <li><a href="articles.html" class="nav-link"><span class="icon icon-book" aria-hidden="true"></span><span data-i18n="nav.articles">文章</span></a></li>
+                <li><a href="about.html" class="nav-link"><span class="icon icon-jelly" aria-hidden="true"></span><span data-i18n="nav.about">关于我</span></a></li>
+                <li><a href="guestbook.html" class="nav-link"><span class="icon icon-bottle" aria-hidden="true"></span><span data-i18n="nav.guestbook">留言墙</span></a></li>
+                <li><a href="gachapon.html" class="nav-link"><span class="icon icon-chest" aria-hidden="true"></span><span data-i18n="nav.gachapon">扭蛋机</span></a></li>
+                <li><a href="bait.html" class="nav-link active"><span class="icon icon-hook" aria-hidden="true"></span><span data-i18n="nav.bait">鱼饵</span></a></li>
+            </ul>
+            <div class="nav-controls">
+                <div class="wardrobe lang-wardrobe">
+                    <button class="theme-toggle lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel" aria-label="切换语言" data-i18n-attr="aria-label:lang.switchAria">
+                        <span class="icon icon-globe" aria-hidden="true"></span><span class="lang-code" id="langCode">中</span>
+                    </button>
+                    <div class="theme-panel lang-panel" id="langPanel" hidden>
+                        <p class="theme-panel-title" data-i18n="lang.panelTitle">语言 / Language</p>
+                        <div class="theme-options" role="radiogroup" aria-label="切换语言" data-i18n-attr="aria-label:lang.switchAria">
+                            <button type="button" class="theme-option lang-option" data-lang-value="zh-CN" role="radio" aria-checked="false">
+                                <span class="theme-option-info"><strong>简体中文</strong><em>CHINESE</em></span>
+                                <span class="theme-check" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="theme-option lang-option" data-lang-value="en" role="radio" aria-checked="false">
+                                <span class="theme-option-info"><strong>English</strong><em>ENGLISH</em></span>
+                                <span class="theme-check" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="theme-option lang-option" data-lang-value="fr" role="radio" aria-checked="false">
+                                <span class="theme-option-info"><strong>Français</strong><em>FRANÇAIS</em></span>
+                                <span class="theme-check" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="wardrobe">
+                    <button class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel" title="主题衣橱" aria-label="打开主题衣橱" data-i18n-attr="title:nav.wardrobeTitle;aria-label:nav.openWardrobe">
+                        <span class="icon icon-hanger" aria-hidden="true"></span>
+                    </button>
+                    <div class="theme-panel" id="themePanel" hidden>
+                        <p class="theme-panel-title" data-i18n="nav.wardrobeTitle">主题衣橱</p>
+                        <div class="theme-options" role="radiogroup" aria-label="选择主题" data-i18n-attr="aria-label:nav.selectTheme">
+                            <button type="button" class="theme-option" data-theme-value="ocean" role="radio" aria-checked="false">
+                                <span class="theme-swatch swatch-ocean" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="theme-option-info"><strong data-i18n="nav.ocean">深海夜航</strong><em>OCEAN</em></span>
+                                <span class="theme-check" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme-value="paper" role="radio" aria-checked="false">
+                                <span class="theme-swatch swatch-paper" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="theme-option-info"><strong data-i18n="nav.paper">晴天手账</strong><em>SKETCHBOOK</em></span>
+                                <span class="theme-check" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme-value="play" role="radio" aria-checked="false">
+                                <span class="theme-swatch swatch-play" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="theme-option-info"><strong data-i18n="nav.play">怪趣实验室</strong><em>PLAYGROUND</em></span>
+                                <span class="theme-check" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" data-i18n-attr="aria-label:nav.openMenu">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="diary-container">
+        <header class="page-header" style="text-align: center; padding-bottom: 0;">
+            <h1><span class="icon icon-hook icon-lg" aria-hidden="true"></span> <span data-i18n="diary.title">鱼饵</span></h1>
+            <p class="page-sub" data-i18n="diary.sub">水面上是我的网站，水面下是我的日记。</p>
+        </header>
+
+        <!-- 密码锁屏 -->
+        <section class="diary-lock card" id="diaryLock" hidden>
+            <span class="icon icon-hook icon-lg" aria-hidden="true"></span>
+            <p class="diary-lock-title" data-i18n="diary.lockTitle">私密水域</p>
+            <p class="diary-lock-sub" data-i18n="diary.lockSub">这里是加密日记，输入密码才能潜进来。</p>
+            <form id="diaryUnlockForm">
+                <input type="password" id="diaryPassword" class="form-input" inputmode="numeric" autocomplete="off"
+                       placeholder="••••" maxlength="12" aria-label="密码" data-i18n-attr="placeholder:diary.lockPh;aria-label:diary.lockLabel">
+                <p class="diary-lock-error" id="diaryLockError" role="alert"></p>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="diary.unlock">🔓 解锁</button>
+            </form>
+        </section>
+
+        <!-- 日记面板（解锁后显示） -->
+        <section id="diaryPanel" hidden>
+            <div class="diary-toolbar">
+                <button type="button" class="diary-relock" id="diaryRelock" title="重新上锁" data-i18n-attr="title:diary.relockTitle">🔒 <span data-i18n="diary.relock">重新上锁</span></button>
+            </div>
+
+            <div class="db-status" id="dbStatus" data-state="checking" data-i18n="diary.dbChecking">☁️ 云端状态检查中…</div>
+
+            <!-- 写日记 -->
+            <form class="message-form card" id="diaryForm">
+                <div class="form-group">
+                    <label class="form-label" for="diaryContent" data-i18n="diary.contentLabel">今天想点什么？</label>
+                    <textarea id="diaryContent" class="form-textarea" maxlength="2000" placeholder="写下来，存进深海里…（仅自己可见）" required data-i18n-attr="placeholder:diary.contentPh"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="diary.submit">🐟 存进深海</button>
+            </form>
+
+            <!-- 日记列表：按日期分组 -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 2rem 0 1rem;">
+                <h2 style="font-size: 1.15rem;" data-i18n="diary.listTitle">日记本</h2>
+            </div>
+            <div id="diaryDays" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="images/logo-fish.svg" alt="" aria-hidden="true" class="logo-fish">
+                <span class="footer-brand-name">FishRain</span>
+            </div>
+            <p class="footer-motto" data-i18n="footer.motto">慢慢来，比较快。</p>
+            <div class="footer-links">
+                <a class="footer-link" href="https://github.com/wyu215005" target="_blank" rel="noopener">🐙 GitHub</a>
+                <a class="footer-link" href="https://space.bilibili.com/1938108705" target="_blank" rel="noopener">📺 <span data-i18n="footer.bilibili">哔哩哔哩</span></a>
+                <a class="footer-link" href="mailto:3492403678@qq.com">📧 <span data-i18n="footer.email">邮箱</span></a>
+                <a class="footer-link" href="https://xhslink.cn/o/5xlS9WNlUCt" target="_blank" rel="noopener">📕 <span data-i18n="footer.xhs">小红书</span></a>
+            </div>
+            <div class="footer-bottom">
+                <span data-i18n="footer.copyright">© 2026 FishRain · 从业务逻辑到数据模型</span>
+                <span data-i18n="footer.poweredBy">Powered by GitHub Pages</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/diary.js"></script>
+    <script src="js/pixel-effects.js"></script>
+</body>
+</html>
